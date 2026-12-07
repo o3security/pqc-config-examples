@@ -1,0 +1,30 @@
+# Gateway API objects for Envoy Gateway. Install Envoy Gateway first:
+#   helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 -n envoy-gateway-system --create-namespace
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata: { name: eg }
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: { name: pqc, namespace: pqc-demo }
+spec:
+  gatewayClassName: eg
+  listeners:
+  - name: https
+    protocol: HTTPS
+    port: 443
+    hostname: localhost
+    tls:
+      mode: Terminate
+      certificateRefs: [{ kind: Secret, name: demo-tls }]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: echo, namespace: pqc-demo }
+spec:
+  parentRefs: [{ name: pqc }]
+  hostnames: ["localhost"]
+  rules:
+  - backendRefs: [{ name: echo, port: 80 }]

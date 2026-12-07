@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: echo, namespace: pqc-demo }
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts: ["localhost"]
+    secretName: demo-tls
+  rules:
+  - host: localhost
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend: { service: { name: echo, port: { number: 80 } } }

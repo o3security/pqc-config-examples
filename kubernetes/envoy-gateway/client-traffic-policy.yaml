@@ -1,0 +1,16 @@
+# Envoy's default groups are X25519 and P-256 only, so hybrid ML-KEM has to be
+# turned on explicitly. Names are BoringSSL's ("P-256", not "prime256v1").
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata: { name: pq-tls, namespace: pqc-demo }
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: pqc
+  tls:
+    minVersion: "1.2"
+    ecdhCurves:
+    - X25519MLKEM768
+    - X25519
+    - P-256

@@ -1,0 +1,7 @@
+# helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx -n ingress-nginx --create-namespace -f values.yaml
+controller:
+  config:
+    # Hybrid ML-KEM first, classical groups after it for clients that lack it.
+    # Needs a controller image built with OpenSSL 3.5+ (check: nginx -V in the pod).
+    ssl-ecdh-curve: "X25519MLKEM768:X25519:prime256v1:secp384r1"
+    ssl-protocols: "TLSv1.2 TLSv1.3"

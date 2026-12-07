@@ -1,0 +1,21 @@
+# CloudFormation: HTTPS listener with a hybrid post-quantum security policy.
+# Set SslPolicy explicitly: CLI, CloudFormation and CDK default to
+# ELBSecurityPolicy-2016-08 (classical) when it is left out.
+# NOT deployed by us; property names from the AWS::ElasticLoadBalancingV2::Listener reference.
+Parameters:
+  LoadBalancer: { Type: String }
+  TargetGroup: { Type: String }
+  CertificateArn: { Type: String }
+Resources:
+  HttpsListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTPS
+      Port: 443
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+      Certificates:
+        - CertificateArn: !Ref CertificateArn
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroup

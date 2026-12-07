@@ -1,0 +1,6 @@
+services:
+  nginx:
+    build: .
+    container_name: pqc-nginx
+    ports:
+      - "127.0.0.1:8443:443"

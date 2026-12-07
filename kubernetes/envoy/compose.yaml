@@ -1,0 +1,6 @@
+services:
+  envoy:
+    build: .
+    container_name: pqc-envoy
+    ports:
+      - "127.0.0.1:8446:8443"

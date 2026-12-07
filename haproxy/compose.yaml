@@ -1,0 +1,6 @@
+services:
+  haproxy:
+    build: .
+    container_name: pqc-haproxy
+    ports:
+      - "127.0.0.1:8445:8443"
