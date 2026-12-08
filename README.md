@@ -4,7 +4,7 @@ Tested configurations for turning on hybrid post-quantum key exchange (ML-KEM) o
 
 Every TLS `verify.sh` checks four things: a client offering only `X25519MLKEM768` gets it, a browser-like client (hybrid first, then classical) gets the hybrid, a classical-only client still connects, and a TLS 1.2 client still connects.
 
-> **Draft note:** the guide links below point to `https://o3.security/academy/<slug>`. They are placeholders until the guides are published.
+Each platform has a full write-up on the O3 Security Academy, linked from the first column.
 
 | Platform | Min version | Config | Verified on |
 |---|---|---|---|
