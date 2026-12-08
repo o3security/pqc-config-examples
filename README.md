@@ -36,9 +36,9 @@ Everything binds to 127.0.0.1 and uses throwaway self-signed certificates genera
 
 They turn on hybrid key exchange for TLS 1.3 (and SSH), which protects recorded traffic against later decryption by a quantum computer ("harvest now, decrypt later"). They don't change certificates or signatures, which stay RSA or ECDSA because no browser-trusted public CA issues post-quantum certificates yet, and they don't make any system compliant with a regulation on their own. To check a public site, use the [PQC readiness checker](https://o3.security/tools/pqc-readiness-checker).
 
-## The rest of the list
+## What these configs don't cover
 
-Each folder here is an afternoon's work. The harder job is finding every other place your organisation still relies on RSA and elliptic curves: load balancers, HSMs, Java services, vendor appliances, partner links. O3 Security builds that inventory as a cryptographic bill of materials (CBOM) across code, cloud and network.
+These configs change the server in each folder and nothing else. Services behind it, HSMs, Java applications with their own TLS settings, vendor appliances and links to partners each need their own check. O3 Security finds those across code, cloud and network and lists them in a cryptographic bill of materials (CBOM).
 
 Already live at top banks and fintechs across India and the US.
 
